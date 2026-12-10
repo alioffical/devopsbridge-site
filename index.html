@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Azure DevOps work items in Confluence | DevOpsBridge for Confluence by Bridgeline Labs</title>
+<meta name="description" content="Live Azure DevOps work item cards and query tables for Confluence Cloud, with per-user Microsoft sign-in.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg" type="image/svg+xml"></head>
+<body>
+<header class="site"><div class="wrap"><img src="logo.svg" alt=""><a class="brand" href="index.html">DevOpsBridge for Confluence</a><nav><a href="index.html">Home</a><a href="docs.html">Setup guide</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+<h1>Live Azure DevOps work items on your Confluence pages</h1>
+<p class="lead">Paste a work item link to get a live card. Add a query table from any saved query or WIQL. Every reader signs in with their own Microsoft account, so people only see what Azure DevOps already lets them see.</p>
+<p><a class="btn" href="https://marketplace.atlassian.com/search?query=DevOpsBridge">Get it on the Atlassian Marketplace</a> &nbsp; <a href="docs.html">Read the setup guide</a></p>
+</div></section>
+<main><div class="wrap">
+<div class="cards">
+<div class="card"><h3>Work item cards</h3><p>Paste a <code>dev.azure.com</code> or <code>*.visualstudio.com</code> work item link and it becomes a card with type, state, assignee, priority, area, iteration and last update.</p></div>
+<div class="card"><h3>Query tables</h3><p>Use a saved query or write WIQL. Pick the columns you want, sort, and page through up to 200 items.</p></div>
+<div class="card"><h3>Your permissions, always</h3><p>Each reader connects their own Microsoft work or school account. No shared tokens and no personal access tokens.</p></div>
+</div>
+<h2>How your data is handled</h2>
+<ul>
+<li>Azure DevOps data is fetched live when a page is viewed and shown only to that viewer. It is not copied or stored by us.</li>
+<li>The only thing stored is each Confluence user&rsquo;s choice of which connected Microsoft account to use.</li>
+<li>Sign-in tokens are held by Atlassian&rsquo;s Forge platform. The app runs entirely on Atlassian Forge, with no servers operated by us.</li>
+</ul>
+<p>Details: <a href="privacy.html">Privacy policy</a> &middot; <a href="docs.html">Setup guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms</a></p>
+<h2>Requirements</h2>
+<ul><li>Confluence Cloud.</li><li>An Azure DevOps organization connected to Microsoft Entra ID, and readers with a Microsoft work or school account that has access to it. Personal Microsoft accounts (for example @outlook.com) are not supported by Azure DevOps for this kind of integration.</li></ul>
+<h2>About Bridgeline Labs</h2>
+<p>Bridgeline Labs builds focused, secure apps that connect Atlassian Confluence with the developer tools teams already use.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+<p>DevOpsBridge for Confluence is made by Bridgeline Labs ([LEGAL_NAME]). Contact: <a href="mailto:hello@calckeep.com">hello@calckeep.com</a></p>
+<p>Atlassian, Confluence and Forge are trademarks of Atlassian. Microsoft, Azure and Azure DevOps are trademarks of Microsoft Corporation. DevOpsBridge for Confluence is an independent product and is not affiliated with, endorsed by or sponsored by Atlassian or Microsoft.</p>
+</div></footer></body></html>

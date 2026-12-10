@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup guide | DevOpsBridge for Confluence by Bridgeline Labs</title>
+<meta name="description" content="How to install and set up DevOpsBridge for Confluence: connect Microsoft, add work item cards and query tables, and troubleshoot.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg" type="image/svg+xml"></head>
+<body>
+<header class="site"><div class="wrap"><img src="logo.svg" alt=""><a class="brand" href="index.html">DevOpsBridge for Confluence</a><nav><a href="index.html">Home</a><a href="docs.html">Setup guide</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
+
+<main><div class="wrap">
+<h1>Setup guide</h1>
+<p class="lead">Five minutes from install to your first live work item.</p>
+<ol>
+<li><a href="#install">Install</a></li><li><a href="#connect">Connect your Microsoft account</a></li><li><a href="#card">Add a work item card</a></li><li><a href="#table">Add a query table</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#admin">For admins: consent and access</a></li>
+</ol>
+
+<h2 id="install">1. Install</h2>
+<ol>
+<li>In Confluence, choose <strong>Apps &rarr; Explore more apps</strong> (or open the Atlassian Marketplace) and search for <strong>DevOpsBridge for Confluence</strong>.</li>
+<li>Select <strong>Try it free</strong> or <strong>Buy it now</strong>. Sites with up to 10 users are free; larger sites start a free trial.</li>
+<li>Installing needs a Confluence site admin. After install, nothing else needs to be configured by the admin.</li>
+</ol>
+
+<h2 id="connect">2. Connect your Microsoft account</h2>
+<p>Each person connects their own account the first time they view or edit a DevOpsBridge macro.</p>
+<ol>
+<li>Open a page with a DevOpsBridge macro (or insert one, see below). You will see a <strong>Connect Microsoft account</strong> button.</li>
+<li>Click it and sign in with the <strong>work or school account</strong> you use for Azure DevOps. Approve the request for <em>Azure DevOps (user_impersonation)</em>. This lets DevOpsBridge read Azure DevOps on your behalf, with exactly your permissions.</li>
+<li>The macro now shows live data. If you have several Microsoft accounts connected, pick the one to use from the account drop-down, or choose <strong>Switch account</strong> to connect another.</li>
+</ol>
+<div class="note"><strong>Personal Microsoft accounts do not work.</strong> Azure DevOps does not accept personal accounts (@outlook.com, @hotmail.com, @gmail.com guests) for this kind of sign-in. Use an account from your organization&rsquo;s Microsoft Entra ID directory that is a <em>member</em> of the Azure DevOps organization. See <a href="#trouble">Troubleshooting</a>.</div>
+
+<h2 id="card">3. Add a work item card</h2>
+<ol>
+<li>Copy the URL of a work item from Azure DevOps, for example <code>https://dev.azure.com/YOUR_ORG/YOUR_PROJECT/_workitems/edit/123</code>. Older <code>https://YOUR_ORG.visualstudio.com/...</code> links work too.</li>
+<li>Paste it into a Confluence page. When Confluence offers to convert the link, choose <strong>Azure DevOps Work Item</strong>. (Or type <code>/Azure DevOps Work Item</code> and paste the link in the macro settings.)</li>
+<li>The card shows the type, ID, state, title, assignee, priority, area, iteration and last update, and always reflects the current data.</li>
+</ol>
+
+<h2 id="table">4. Add a query table</h2>
+<ol>
+<li>Type <code>/Azure DevOps Query Table</code> on a page and choose the macro.</li>
+<li>In the macro settings enter the <strong>organization</strong> and <strong>project</strong>, then either:
+<ul><li>a link to a <strong>saved query</strong> from Azure DevOps (Boards &rarr; Queries &rarr; open the query and copy the URL), or</li>
+<li>your own <strong>WIQL</strong>, for example:<br><code>SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.State] &lt;&gt; 'Closed' ORDER BY [System.ChangedDate] DESC</code></li></ul></li>
+<li>Choose the columns to show (ID, title, type, state, assignee, priority, tags, dates and more). Up to 200 items are shown; click a column header to sort.</li>
+<li>Publish the page. Everyone who views it sees the live results for <em>their own</em> Azure DevOps permissions.</li>
+</ol>
+
+<h2 id="trouble">5. Troubleshooting</h2>
+<table>
+<tr><th>What you see</th><th>Why</th><th>What to do</th></tr>
+<tr><td><strong>&ldquo;No access to Azure DevOps&rdquo;</strong></td><td>The Microsoft account you connected is not a member of the Azure DevOps organization, or it is a personal Microsoft account / a guest that Azure DevOps rejects.</td><td>Click <strong>Switch account</strong> and sign in with your organization (work or school) account. Ask an Azure DevOps administrator to add that account to the organization and project (Organization settings &rarr; Users), with at least Basic access and read permission on the work items. Make sure the organization is connected to your Microsoft Entra directory (Organization settings &rarr; Microsoft Entra).</td></tr>
+<tr><td><strong>&ldquo;Connection problem&rdquo;</strong></td><td>The request to Azure DevOps or Microsoft sign-in failed or timed out.</td><td>Refresh the page. If it persists, check the <a href="https://status.dev.azure.com">Azure DevOps status page</a>.</td></tr>
+<tr><td><strong>The sign-in window says admin approval is required</strong></td><td>Your Microsoft Entra tenant does not allow users to consent to new apps.</td><td>Send your Entra administrator the details in <a href="#admin">For admins</a>. After they approve once, everyone can connect.</td></tr>
+<tr><td><strong>&ldquo;Not found&rdquo;</strong></td><td>The link points to an item that was deleted, is in another organization, or you cannot see it.</td><td>Open the link in Azure DevOps with the same account. Check the organization and project name in the URL.</td></tr>
+<tr><td><strong>&ldquo;Query error&rdquo;</strong> (bad WIQL or unknown field)</td><td>The query references a field that does not exist or has a typo.</td><td>Test the query in Azure DevOps (Boards &rarr; Queries) first. The error message from Azure DevOps is shown under the table.</td></tr>
+<tr><td><strong>&ldquo;Azure DevOps is busy&rdquo;</strong></td><td>Azure DevOps temporarily throttled requests.</td><td>Wait a minute and refresh the page.</td></tr>
+<tr><td><strong>Connect button keeps coming back</strong></td><td>The sign-in was cancelled, or the token was revoked.</td><td>Connect again. If it persists, remove the app&rsquo;s access in your Microsoft account&rsquo;s &ldquo;My Apps / Consent&rdquo; page and reconnect.</td></tr>
+<tr><td><strong>&ldquo;DevOpsBridge license required&rdquo;</strong></td><td>Your site is above 10 users and the subscription or trial is not active.</td><td>A Confluence site admin can start a trial or subscribe under <strong>Apps &rarr; Manage apps</strong>.</td></tr>
+</table>
+<p>Still stuck? See <a href="support.html">Support</a>.</p>
+
+<h2 id="admin">For admins: consent and access</h2>
+<ul>
+<li><strong>Atlassian side:</strong> a site admin installs the app. It requests no Atlassian data permissions (no scopes) and calls only <code>dev.azure.com</code>, <code>app.vssps.visualstudio.com</code> and <code>login.microsoftonline.com</code>.</li>
+<li><strong>Microsoft side:</strong> the first sign-in requests the delegated Azure DevOps permission <code>user_impersonation</code> for the multi-tenant Microsoft Entra application &ldquo;DevOpsBridge&rdquo;. If your tenant blocks user consent, a Global/Application Administrator can grant tenant-wide consent once. Your Entra administrator can revoke it at any time under Enterprise applications.</li>
+<li><strong>Azure DevOps side:</strong> if you restrict third-party application access with Conditional Access or the organization policy &ldquo;Third-party application access via OAuth&rdquo;, it must be allowed for this app.</li>
+<li>The app can only read what the signed-in person can read. It does not write to Azure DevOps.</li>
+</ul>
+</div></main>
+
+<footer class="site"><div class="wrap">
+<p>DevOpsBridge for Confluence is made by Bridgeline Labs ([LEGAL_NAME]). Contact: <a href="mailto:hello@calckeep.com">hello@calckeep.com</a></p>
+<p>Atlassian, Confluence and Forge are trademarks of Atlassian. Microsoft, Azure and Azure DevOps are trademarks of Microsoft Corporation. DevOpsBridge for Confluence is an independent product and is not affiliated with, endorsed by or sponsored by Atlassian or Microsoft.</p>
+</div></footer></body></html>

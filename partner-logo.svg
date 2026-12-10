@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <!-- Bridgeline Labs mark: two nodes joined by a line and an arch. Transparent background. -->
+  <path d="M26 92 C40 40 104 40 118 92" fill="none" stroke="#F59E0B" stroke-width="12" stroke-linecap="round"/>
+  <line x1="26" y1="100" x2="118" y2="100" stroke="#0F172A" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="26" cy="100" r="15" fill="#0F172A"/>
+  <circle cx="118" cy="100" r="15" fill="#0F172A"/>
+  <circle cx="26" cy="100" r="5.5" fill="#F59E0B"/>
+  <circle cx="118" cy="100" r="5.5" fill="#F59E0B"/>
+</svg>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy | DevOpsBridge for Confluence by Bridgeline Labs</title>
+<meta name="description" content="Privacy policy for DevOpsBridge for Confluence: what data the app handles, what it stores and who processes it.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg" type="image/svg+xml"></head>
+<body>
+<header class="site"><div class="wrap"><img src="logo.svg" alt=""><a class="brand" href="index.html">DevOpsBridge for Confluence</a><nav><a href="index.html">Home</a><a href="docs.html">Setup guide</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
+
+<main><div class="wrap">
+<h1>Privacy policy</h1>
+<p><strong>DevOpsBridge for Confluence</strong>, provided by Bridgeline Labs ([LEGAL_NAME], [LEGAL_ADDRESS]). Effective date: December 10, 2026. Contact: <a href="mailto:hello@calckeep.com">hello@calckeep.com</a>.</p>
+
+<h2>1. Summary</h2>
+<p>DevOpsBridge for Confluence (the &ldquo;App&rdquo;) shows live Azure DevOps work items inside Confluence Cloud. The App runs entirely on the Atlassian Forge platform. We do not operate servers, databases or analytics for the App, and we do not copy, store or sell your Azure DevOps data.</p>
+
+<h2>2. What the App does with data</h2>
+<table>
+<tr><th>Data</th><th>Where it comes from</th><th>What happens to it</th></tr>
+<tr><td>Azure DevOps work item data (titles, states, assignees, fields, query results)</td><td>Azure DevOps (<code>dev.azure.com</code>), requested live using the viewer&rsquo;s own Microsoft sign-in</td><td>Processed in memory by the App&rsquo;s Forge function to render the page for that viewer, then discarded. <strong>Not stored by the App.</strong> Not shared with anyone else.</td></tr>
+<tr><td>Microsoft account identifier and display name (email address) of the account a user connected</td><td>Microsoft / Azure DevOps profile API, at sign-in</td><td>Held by Atlassian&rsquo;s Forge external-authentication service together with the OAuth tokens. The App shows the account name to the user so they can choose or switch accounts.</td></tr>
+<tr><td>Microsoft OAuth access and refresh tokens</td><td>Microsoft Entra ID</td><td>Stored and refreshed by the Atlassian Forge platform. The App&rsquo;s code uses them only through Forge&rsquo;s authenticated request API and does not read, copy or log them.</td></tr>
+<tr><td>Which Microsoft account a user prefers (only relevant if a user connects more than one)</td><td>The user, via the account selector</td><td>Remembered in the user&rsquo;s own browser (local storage) only. <strong>The App does not store it on any server</strong> and never links it to an Atlassian account ID.</td></tr>
+<tr><td>Macro settings (organization, project, link or query, selected columns)</td><td>The page editor</td><td>Saved by Confluence inside the page content, under Atlassian&rsquo;s control. Not stored by us.</td></tr>
+<tr><td>Technical logs</td><td>The App&rsquo;s Forge functions</td><td>Short error diagnostics (error type, HTTP status and a short error message from Azure DevOps) may appear in Forge&rsquo;s runtime logs, which are available to us as the developer. We do not log tokens or work item content.</td></tr>
+</table>
+
+<h2>3. Who processes data</h2>
+<ul>
+<li><strong>Atlassian</strong> hosts the App (Forge), Forge storage, and the Confluence site. Atlassian&rsquo;s privacy terms apply to that processing.</li>
+<li><strong>Microsoft</strong> provides sign-in (Microsoft Entra ID) and Azure DevOps. The App sends requests only to <code>dev.azure.com</code>, <code>app.vssps.visualstudio.com</code> and <code>login.microsoftonline.com</code>. Microsoft&rsquo;s privacy terms apply to your Microsoft account and Azure DevOps organization.</li>
+<li>We use no other sub-processors and no third-party analytics, advertising or tracking in the App.</li>
+</ul>
+
+<h2>4. Our role</h2>
+<p>For personal data in your Confluence and Azure DevOps content, you (the customer) are the controller and we act only on your instructions when the App renders that content. Because the App does not store that content or any other personal data, there is nothing for us to retain, export or erase on our side. A Data Processing Addendum is available on request at <a href="mailto:hello@calckeep.com">hello@calckeep.com</a>.</p>
+
+<h2>5. Retention and deletion</h2>
+<ul>
+<li>The App does not store personal data of its own. It does not use Forge app storage, a database or any server operated by us, so there is nothing for us to retain, export or erase, and no personal-data reporting is needed.</li>
+<li>The Microsoft OAuth tokens and the connected account name are held by the Atlassian Forge platform. A user can revoke the App&rsquo;s access to their Microsoft account at any time at <a href="https://myapplications.microsoft.com">myapplications.microsoft.com</a>, which invalidates the tokens held by Forge. When the App is uninstalled, Atlassian removes the App&rsquo;s data for that site according to Atlassian&rsquo;s Forge data retention practices.</li>
+<li>The browser-side account preference is removed when the user clears their browser data for the site.</li>
+</ul>
+
+<h2>6. Security</h2>
+<ul>
+<li>Delegated, per-user access only: the App can read exactly what the signed-in person can read in Azure DevOps. No shared credentials and no personal access tokens.</li>
+<li>All traffic uses HTTPS/TLS. Secrets (OAuth client secret) are held in Forge&rsquo;s encrypted configuration, not in source code.</li>
+<li>We follow Atlassian&rsquo;s security requirements for Marketplace cloud apps. Report a vulnerability to <a href="mailto:hello@calckeep.com">hello@calckeep.com</a>.</li>
+</ul>
+
+<h2>7. Data location</h2>
+<p>Data location for Forge storage and runtime is determined by Atlassian&rsquo;s Forge platform and your Atlassian data residency settings. Azure DevOps data stays in Microsoft&rsquo;s region for your organization.</p>
+
+<h2>8. Children</h2>
+<p>The App is intended for business use and is not directed to children.</p>
+
+<h2>9. Your rights</h2>
+<p>Depending on where you live (for example under GDPR or CCPA), you may have rights to access, correct or delete personal data. Because the App stores no personal data, most requests are handled by your own Confluence administrator, Atlassian or Microsoft. For anything we hold, email <a href="mailto:hello@calckeep.com">hello@calckeep.com</a>.</p>
+
+<h2>10. Changes and contact</h2>
+<p>We will post changes on this page and update the effective date. Questions: <a href="mailto:hello@calckeep.com">hello@calckeep.com</a>, Bridgeline Labs, [LEGAL_ADDRESS].</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>DevOpsBridge for Confluence is made by Bridgeline Labs ([LEGAL_NAME]). Contact: <a href="mailto:hello@calckeep.com">hello@calckeep.com</a></p>
+<p>Atlassian, Confluence and Forge are trademarks of Atlassian. Microsoft, Azure and Azure DevOps are trademarks of Microsoft Corporation. DevOpsBridge for Confluence is an independent product and is not affiliated with, endorsed by or sponsored by Atlassian or Microsoft.</p>
+</div></footer></body></html>
